@@ -1,0 +1,20 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <Import Project="..\local.props" Condition="Exists('..\local.props')" />
+  <!-- In-game test mod. Never ship this DLL. Run it with: PlateUp.exe -tipthescales-test -->
+  <PropertyGroup>
+    <TargetFramework>net472</TargetFramework>
+    <LangVersion>8.0</LangVersion>
+    <AssemblyName>TipTheScales.Tests</AssemblyName>
+    <DebugType>none</DebugType>
+    <PlateUpDirectory Condition="'$(PlateUpDirectory)' == ''">$(PLATEUP_DIR)</PlateUpDirectory>
+    <PlateUpDirectory Condition="'$(PlateUpDirectory)' == ''">C:\Program Files (x86)\Steam\steamapps\common\PlateUp\PlateUp</PlateUpDirectory>
+    <GameAssemblies>$(PlateUpDirectory)\PlateUp_Data\Managed</GameAssemblies>
+  </PropertyGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\TipTheScales.csproj" Private="false" />
+    <Reference Include="Kitchen.Common;Kitchen.GameData;Kitchen.Persistence;Kitchen.RestaurantMode;KitchenMode;KitchenMods;Sirenix.Serialization;Unity.TextMeshPro;Unity.Collections;Unity.Entities;UnityEngine.CoreModule;Unity.Mathematics">
+      <HintPath>$(GameAssemblies)\%(Identity).dll</HintPath>
+      <Private>false</Private>
+    </Reference>
+  </ItemGroup>
+</Project>

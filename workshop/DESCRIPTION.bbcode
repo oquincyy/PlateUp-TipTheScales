@@ -1,0 +1,32 @@
+[h1]Tip The Scales[/h1]
+Fast service earns tips. Late food costs a fine. Everything is settled in coins, once per table, when the customers leave.
+
+[b]Host only.[/b] Your guests don't need the mod, and it doesn't change patience, customer counts or lives, so it never makes a run harder to survive. It works alongside other mods and doesn't need KitchenLib.
+
+[h2]How it works[/h2]
+PlateUp already has a hidden patience bar that starts shaking when it drops below 50%. This mod uses the same point:
+[list]
+[*][b]Seating tip[/b]: the group is seated before the queue bar shakes (default 5% of the bill).
+[*][b]Food tip[/b]: every plate arrives before the bar shakes (default 10%).
+[*][b]Streak bonus[/b]: from the 3rd fast table in a row, each extra fast table adds a bit more (default +2%, up to 6 tables).
+[*][b]Late food fine[/b]: a plate arrives below 10% patience, so the table costs you 5% of its bill instead of tipping.
+[/list]
+Tips are capped at 30% of the real bill. Fines never take your wallet below zero. Walkouts, practice mode and guests' games are never scored.
+
+[h2]Small bills? The tip jar[/h2]
+Most dishes cost 1-10 coins, so tips are often a fraction of a coin. The mod keeps the exact amount in a tip jar for the day and pays out whole coins as they add up, so small tips and small fines still count.
+
+[h2]End of day[/h2]
+The earnings screen gets a row named [b]Tip The Scales[/b] with the day's tips minus fines. Guests without the mod see the same total under "Table Bonuses".
+
+[h2]Settings[/h2]
+Install [url=https://steamcommunity.com/sharedfiles/filedetails/?id=2949018507]PreferenceSystem[/url] (optional) and open Options > PreferenceSystem > Tip The Scales, from the main or pause menu. You can change:
+[list]
+[*]Seating tip, Food tip: off, or 1-10%
+[*]Streak bonus: off, or +1-10% per fast table. Max streak: 5-15 tables
+[*]Late food penalty: off, or 5-30%. Late threshold: below 5-30% patience
+[/list]
+Changes apply to the next table that leaves. Without PreferenceSystem the defaults are used.
+
+[h2]Public test[/h2]
+This is an early public test, so please tell me how it feels. Open source (MIT) at [url=https://github.com/oquincyy/PlateUp-TipTheScales]github.com/oquincyy/PlateUp-TipTheScales[/url]. Bug reports and balance feedback go on its [url=https://github.com/oquincyy/PlateUp-TipTheScales/issues]issues page[/url], and the settlement lines in Player.log (marked [i][Tip The Scales][/i]) make a report much easier to act on. A co-op game with a guest who doesn't have the mod hasn't been tested yet.

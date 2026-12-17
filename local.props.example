@@ -1,0 +1,6 @@
+<Project>
+  <!-- Copy to local.props and set the folder that contains PlateUp.exe, if it is not in the default Steam location. -->
+  <PropertyGroup>
+    <PlateUpDirectory>D:\SteamLibrary\steamapps\common\PlateUp\PlateUp</PlateUpDirectory>
+  </PropertyGroup>
+</Project>

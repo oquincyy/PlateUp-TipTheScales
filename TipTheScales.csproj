@@ -1,0 +1,46 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <Import Project="local.props" Condition="Exists('local.props')" />
+  <PropertyGroup>
+    <TargetFramework>net472</TargetFramework>
+    <LangVersion>8.0</LangVersion>
+    <AssemblyName>TipTheScales</AssemblyName>
+    <RootNamespace>TipTheScales</RootNamespace>
+    <Version>0.4.2</Version>
+    <Product>Tip The Scales</Product>
+    <Description>PlateUp! host-only mod: tips for fast service, fines for late food.</Description>
+    <Deterministic>true</Deterministic>
+    <!-- Keep the DLL identical for a given source, whatever git commit it is built from. -->
+    <IncludeSourceRevisionInInformationalVersion>false</IncludeSourceRevisionInInformationalVersion>
+    <DebugType>none</DebugType>
+    <GenerateDocumentationFile>false</GenerateDocumentationFile>
+    <PlateUpDirectory Condition="'$(PlateUpDirectory)' == ''">$(PLATEUP_DIR)</PlateUpDirectory>
+    <PlateUpDirectory Condition="'$(PlateUpDirectory)' == ''">C:\Program Files (x86)\Steam\steamapps\common\PlateUp\PlateUp</PlateUpDirectory>
+    <GameAssemblies>$(PlateUpDirectory)\PlateUp_Data\Managed</GameAssemblies>
+    <!-- PreferenceSystem (Workshop 2949018507) is optional at runtime; it is only referenced to build the menu. -->
+    <PreferenceSystemDirectory Condition="'$(PreferenceSystemDirectory)' == ''">$(PlateUpDirectory)\..\..\..\workshop\content\1599600\2949018507</PreferenceSystemDirectory>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <!-- The in-game test harness is a separate project and is never shipped. -->
+    <Compile Remove="tests/**" />
+    <None Remove="tests/**" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <Reference Include="Kitchen.Common;Kitchen.GameData;Kitchen.Persistence;Kitchen.RestaurantMode;KitchenMode;KitchenMods;Sirenix.Serialization;Unity.Collections;Unity.Entities;UnityEngine.CoreModule">
+      <HintPath>$(GameAssemblies)\%(Identity).dll</HintPath>
+      <Private>false</Private>
+    </Reference>
+    <Reference Include="PreferenceSystem-Workshop">
+      <HintPath>$(PreferenceSystemDirectory)\PreferenceSystem-Workshop.dll</HintPath>
+      <Private>false</Private>
+    </Reference>
+  </ItemGroup>
+
+  <Target Name="CheckGameAssemblies" BeforeTargets="ResolveAssemblyReferences">
+    <Error Condition="!Exists('$(GameAssemblies)\KitchenMods.dll')"
+           Text="PlateUp assemblies were not found in $(GameAssemblies). Set PLATEUP_DIR or pass -p:PlateUpDirectory to the build." />
+    <Error Condition="!Exists('$(PreferenceSystemDirectory)\PreferenceSystem-Workshop.dll')"
+           Text="PreferenceSystem-Workshop.dll was not found in $(PreferenceSystemDirectory). Subscribe to PreferenceSystem or pass -p:PreferenceSystemDirectory to the build." />
+  </Target>
+</Project>
